@@ -5,13 +5,12 @@
 **Turn ChatGPT share links into agent-readable archives.**
 
 <p>
-  <a href="https://www.npmjs.com/package/chatgpt-share-dump"><img src="https://img.shields.io/npm/v/chatgpt-share-dump.svg" alt="npm version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://github.com/tombelieber/chatgpt-share-dump/stargazers"><img src="https://img.shields.io/github/stars/tombelieber/chatgpt-share-dump?style=social" alt="GitHub stars"></a>
 </p>
 
 ```bash
-npx chatgpt-share-dump --url "https://chatgpt.com/share/..." --out ./chatgpt-archive --zip
+npx github:tombelieber/chatgpt-share-dump --url "https://chatgpt.com/share/..." --out ./chatgpt-archive --zip
 ```
 
 </div>
@@ -38,7 +37,7 @@ Each dump writes:
 ## Usage
 
 ```bash
-npx chatgpt-share-dump \
+npx github:tombelieber/chatgpt-share-dump \
   --url "https://chatgpt.com/share/..." \
   --out "/absolute/output/dir" \
   --zip
@@ -47,7 +46,7 @@ npx chatgpt-share-dump \
 If the shared conversation includes uploaded or generated media, provide the complete local assets folder:
 
 ```bash
-npx chatgpt-share-dump \
+npx github:tombelieber/chatgpt-share-dump \
   --url "https://chatgpt.com/share/..." \
   --out "/absolute/output/dir" \
   --assets-dir "/absolute/assets/folder" \
