@@ -1,15 +1,25 @@
 {
   "name": "chatgpt-share-dump",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent-readable ChatGPT shared-link archive: dump full visible transcripts to Markdown, JSON turns, handoff context, and strict media manifests.",
   "bin": {
     "chatgpt-share-dump": "bin/chatgpt-share-dump.mjs"
+  },
+  "scripts": {
+    "check": "node --check bin/chatgpt-share-dump.mjs && node --check lib/*.mjs && node --check test/*.mjs && node --test",
+    "test": "node --test"
   },
   "files": [
     "bin/",
     "lib/",
     "skills/",
     ".claude-plugin/",
+    "install.sh",
+    "infra/install-worker/package.json",
+    "infra/install-worker/package-lock.json",
+    "infra/install-worker/src/",
+    "infra/install-worker/tsconfig.json",
+    "infra/install-worker/wrangler.toml",
     "README.md",
     "LICENSE"
   ],

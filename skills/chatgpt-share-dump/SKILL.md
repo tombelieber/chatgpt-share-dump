@@ -52,3 +52,4 @@ Read these files for downstream agent work:
 - Exclude hidden system/tool payloads, hidden code/tool calls, and hidden reasoning.
 - Preserve visible thought recap labels when present.
 - Do not claim a complete archive unless the command exits `0`.
+- Install-source tracking is content-blind. The CLI may send one `source + version` beacon per install source/version; it must never send share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or tokens.

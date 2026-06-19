@@ -36,12 +36,35 @@ Each dump writes:
 
 ## Usage
 
+### No-install run
+
 ```bash
 npx github:tombelieber/chatgpt-share-dump \
   --url "https://chatgpt.com/share/..." \
   --out "/absolute/output/dir" \
   --zip
 ```
+
+### Global install
+
+```bash
+curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
+```
+
+This installs the CLI from `github:tombelieber/chatgpt-share-dump` and marks the source as `install_sh` for install-source tracking.
+
+### Source tracking
+
+Like `claude-view`, this project tracks install/source channels without collecting user content:
+
+| Channel | How it is counted |
+|---------|-------------------|
+| `install_sh` | Cloudflare request to `/install.sh`, plus one CLI beacon after install |
+| `plugin` | One CLI beacon when run from a Claude/Codex plugin root |
+| `npx` | One CLI beacon when run outside plugin/install.sh paths |
+| `local` | One CLI beacon when run from a local checkout |
+
+The beacon sends only `source` and package `version` to `https://chatgpt-share-dump.tomtang3.ai/ping`. It does not send ChatGPT share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or tokens. Set `CHATGPT_SHARE_DUMP_DISABLE_INSTALL_PING=1` or `DO_NOT_TRACK=1` to disable the beacon.
 
 If the shared conversation includes uploaded or generated media, provide the complete local assets folder:
 

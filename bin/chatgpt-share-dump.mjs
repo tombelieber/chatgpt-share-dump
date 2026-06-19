@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {parseArgs} from '../lib/args.mjs';
 import {copyAssets, removeRequestedZip, zipOutput} from '../lib/files.mjs';
+import {detectInstallSource, reportInstallOnce} from '../lib/install-tracking.mjs';
 import {
   buildLocalIndex,
   collectMediaRows,
@@ -27,9 +28,47 @@ import {
   readHtml,
 } from '../lib/share-data.mjs';
 import {ensureAbsolute, isoWithOffset, sanitizeSegment, shareIdFromUrl, timestamp, writeJson} from '../lib/utils.mjs';
+import {packageVersion} from '../lib/version.mjs';
+
+function printHelp() {
+  console.log(`chatgpt-share-dump ${packageVersion}
+
+Usage:
+  chatgpt-share-dump --url "https://chatgpt.com/share/..." --out ./archive --zip
+  chatgpt-share-dump --raw ./raw-share.html --out ./archive
+
+Options:
+  --url <url>                    ChatGPT share URL to fetch.
+  --raw <file>                   Parse an already saved ChatGPT share HTML file.
+  --out <dir>                    Output directory. Defaults to a timestamped folder.
+  --assets-dir <dir>             Required when the share contains media rows.
+  --zip                          Create a success zip when strict media validation passes.
+  --previous-turns <file>        Compare with a previous visible-turns.json dump.
+  --timezone-offset-min <mins>   Render timestamps with this offset. Defaults to 480.
+  --version                      Print version.
+  --help                         Print this help.
+`);
+}
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  const installSource = detectInstallSource(process.argv[1]);
+  await reportInstallOnce({source: installSource, version: packageVersion});
+
+  if (args.help) {
+    printHelp();
+    return;
+  }
+
+  if (args.version) {
+    console.log(packageVersion);
+    return;
+  }
+
+  if (!args.url && !args.raw) {
+    throw new Error('Missing --url or --raw');
+  }
+
   const offsetMinutes = Number(args['timezone-offset-min'] ?? 480);
   const shareId = shareIdFromUrl(args.url) ?? 'unknown-share';
   const defaultOut = path.resolve(`chatgpt-share-dump-${timestamp(offsetMinutes)}-${sanitizeSegment(shareId).slice(0, 8)}`);
