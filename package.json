@@ -1,0 +1,42 @@
+{
+  "name": "chatgpt-share-dump",
+  "version": "0.1.0",
+  "description": "Agent-readable ChatGPT shared-link archive: dump full visible transcripts to Markdown, JSON turns, handoff context, and strict media manifests.",
+  "bin": {
+    "chatgpt-share-dump": "bin/chatgpt-share-dump.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skills/",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "chatgpt",
+    "chatgpt-share",
+    "transcript",
+    "export",
+    "archive",
+    "ai-agent",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "markdown",
+    "json"
+  ],
+  "homepage": "https://github.com/tombelieber/chatgpt-share-dump#readme",
+  "bugs": {
+    "url": "https://github.com/tombelieber/chatgpt-share-dump/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tombelieber/chatgpt-share-dump.git"
+  },
+  "author": "tombelieber",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

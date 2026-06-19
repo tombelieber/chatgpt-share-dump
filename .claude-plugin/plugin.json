@@ -1,0 +1,9 @@
+{
+  "name": "chatgpt-share-dump",
+  "description": "Dump ChatGPT share links into agent-readable transcript archives with strict media validation",
+  "version": "0.1.0",
+  "author": {
+    "name": "tombelieber"
+  },
+  "repository": "https://github.com/tombelieber/chatgpt-share-dump"
+}

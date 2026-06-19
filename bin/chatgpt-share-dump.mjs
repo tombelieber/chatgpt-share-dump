@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import {parseArgs} from '../lib/args.mjs';
+import {copyAssets, removeRequestedZip, zipOutput} from '../lib/files.mjs';
+import {
+  buildLocalIndex,
+  collectMediaRows,
+  strictMediaValidation,
+  writeManifest,
+  writeMediaStatus,
+  writeMissingMediaReport,
+} from '../lib/media.mjs';
+import {
+  comparePrevious,
+  writeCodexContext,
+  writeCurrentSnapshot,
+  writeCurrentState,
+  writeReadme,
+  writeTranscript,
+} from '../lib/output.mjs';
+import {
+  captureStreamChunks,
+  decodeIndexedValues,
+  extractTurns,
+  getShareData,
+  readHtml,
+} from '../lib/share-data.mjs';
+import {ensureAbsolute, isoWithOffset, sanitizeSegment, shareIdFromUrl, timestamp, writeJson} from '../lib/utils.mjs';
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const offsetMinutes = Number(args['timezone-offset-min'] ?? 480);
+  const shareId = shareIdFromUrl(args.url) ?? 'unknown-share';
+  const defaultOut = path.resolve(`chatgpt-share-dump-${timestamp(offsetMinutes)}-${sanitizeSegment(shareId).slice(0, 8)}`);
+  const outDir = ensureAbsolute(args.out ? path.resolve(args.out) : defaultOut, '--out');
+
+  const html = await readHtml(args);
+  const decoded = decodeIndexedValues(captureStreamChunks(html));
+  const {routeName, route, data} = getShareData(decoded);
+  const turns = extractTurns(data, offsetMinutes);
+  const stats = {
+    source_url: args.url ?? `file://${args.raw}`,
+    title: data.title ?? 'ChatGPT Share',
+    route_name: routeName,
+    shared_conversation_id: route.sharedConversationId ?? shareId ?? data.conversation_id ?? null,
+    conversation_id: data.conversation_id ?? null,
+    create_time_hkt: isoWithOffset(data.create_time, offsetMinutes),
+    update_time_hkt: isoWithOffset(data.update_time, offsetMinutes),
+    extracted_at_hkt: isoWithOffset(Date.now() / 1000, offsetMinutes),
+    linear_node_count: data.linear_conversation.length,
+    mapping_node_count: data.mapping ? Object.keys(data.mapping).length : 0,
+    visible_turn_count: turns.length,
+    user_turns: turns.filter((turn) => turn.role === 'User').length,
+    chatgpt_turns: turns.filter((turn) => turn.role === 'ChatGPT').length,
+    generated_image_turns: turns.filter((turn) => turn.role === 'Generated Image').length,
+    note: 'Visible transcript only. Hidden system/tool payloads, hidden code/tool calls, and hidden model reasoning were excluded. Visible Thought-for recap labels are retained.',
+  };
+
+  fs.mkdirSync(outDir, {recursive: true});
+  copyAssets(args, outDir);
+  fs.writeFileSync(path.join(outDir, 'raw-share.html'), html, 'utf8');
+
+  const localIndex = buildLocalIndex(args['assets-dir'] ? path.join(outDir, 'assets') : null);
+  const mediaRows = collectMediaRows(turns, localIndex);
+  const previousComparison = comparePrevious(args['previous-turns'], turns);
+
+  writeJson(path.join(outDir, 'visible-turns.json'), {stats, turns});
+  writeTranscript(outDir, stats, turns);
+  writeReadme(outDir, path.basename(outDir), stats.source_url);
+  writeManifest(outDir, mediaRows);
+  writeMediaStatus(outDir, mediaRows);
+  const state = writeCurrentState(outDir, stats, turns, mediaRows, previousComparison);
+  writeCurrentSnapshot(outDir, stats, state, turns);
+  writeCodexContext(outDir);
+
+  const mediaValidation = strictMediaValidation(mediaRows, args);
+  writeMissingMediaReport(outDir, mediaValidation);
+  if (!mediaValidation.ok) {
+    removeRequestedZip(outDir, args.zip);
+    console.log(JSON.stringify({
+      outDir,
+      zipPath: null,
+      stats,
+      media: state.counts,
+      previousComparison,
+      mediaValidation,
+    }, null, 2));
+    console.error(`Strict media validation failed: ${mediaValidation.reason}. See ${path.join(outDir, 'MISSING_MEDIA.md')}`);
+    process.exit(1);
+  }
+
+  const zipPath = zipOutput(outDir, args.zip);
+  console.log(JSON.stringify({outDir, zipPath, stats, media: state.counts, previousComparison, mediaValidation}, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error.stack || error.message);
+  process.exit(1);
+});

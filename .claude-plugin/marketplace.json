@@ -1,0 +1,16 @@
+{
+  "name": "chatgpt-share-dump",
+  "owner": {
+    "name": "tombelieber"
+  },
+  "plugins": [
+    {
+      "name": "chatgpt-share-dump",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/tombelieber/chatgpt-share-dump.git"
+      },
+      "description": "Dump ChatGPT share links into agent-readable transcript archives"
+    }
+  ]
+}

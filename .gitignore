@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+chatgpt-share-dump-*/
+.DS_Store
