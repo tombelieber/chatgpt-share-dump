@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-share-dump",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Agent-readable ChatGPT shared-link archive: dump full visible transcripts to Markdown, JSON turns, handoff context, and strict media manifests.",
   "bin": {
     "chatgpt-share-dump": "bin/chatgpt-share-dump.mjs"

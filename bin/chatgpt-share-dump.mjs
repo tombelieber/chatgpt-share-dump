@@ -4,6 +4,7 @@ import path from 'node:path';
 import {parseArgs} from '../lib/args.mjs';
 import {copyAssets, removeRequestedZip, zipOutput} from '../lib/files.mjs';
 import {detectInstallSource, reportInstallOnce} from '../lib/install-tracking.mjs';
+import {installSkill} from '../lib/skill-install.mjs';
 import {
   buildLocalIndex,
   collectMediaRows,
@@ -36,6 +37,7 @@ function printHelp() {
 Usage:
   chatgpt-share-dump --url "https://chatgpt.com/share/..." --out ./archive --zip
   chatgpt-share-dump --raw ./raw-share.html --out ./archive
+  chatgpt-share-dump install [--target codex|claude|both] [--source install_sh|plugin|npx|local] [--dry-run]
 
 Options:
   --url <url>                    ChatGPT share URL to fetch.
@@ -51,7 +53,13 @@ Options:
 }
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv[0] === 'install') {
+    await installBundledSkill(argv.slice(1));
+    return;
+  }
+
+  const args = parseArgs(argv);
   const installSource = detectInstallSource(process.argv[1]);
   await reportInstallOnce({source: installSource, version: packageVersion});
 
@@ -131,6 +139,26 @@ async function main() {
 
   const zipPath = zipOutput(outDir, args.zip);
   console.log(JSON.stringify({outDir, zipPath, stats, media: state.counts, previousComparison, mediaValidation}, null, 2));
+}
+
+async function installBundledSkill(argv) {
+  const args = parseArgs(argv);
+  const target = args.target ?? 'both';
+  const source = args.source ?? 'local';
+  const dryRun = Boolean(args['dry-run']);
+  const installed = await installSkill({
+    sourceDir: new URL('../skills/chatgpt-share-dump', import.meta.url),
+    target,
+    dryRun,
+  });
+
+  if (!dryRun) {
+    await reportInstallOnce({source, version: packageVersion});
+  }
+
+  for (const item of installed) {
+    console.log(`${dryRun ? 'would install' : 'installed'} ${item.target}: ${item.destination}`);
+  }
 }
 
 main().catch((error) => {

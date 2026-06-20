@@ -12,7 +12,7 @@ You operate `chatgpt-share-dump` on behalf of the user. The goal is to turn a Ch
 Resolve the CLI in this order:
 
 1. `node ${CLAUDE_PLUGIN_ROOT}/bin/chatgpt-share-dump.mjs` when installed as a Claude plugin.
-2. `chatgpt-share-dump` when installed from npm or available on `PATH`.
+2. `chatgpt-share-dump` when installed by the tracked installer, GitHub install, or otherwise available on `PATH`.
 3. `node /absolute/path/to/bin/chatgpt-share-dump.mjs` when working from a cloned repository.
 
 Store the working command and reuse it for the rest of the session.
@@ -52,4 +52,4 @@ Read these files for downstream agent work:
 - Exclude hidden system/tool payloads, hidden code/tool calls, and hidden reasoning.
 - Preserve visible thought recap labels when present.
 - Do not claim a complete archive unless the command exits `0`.
-- Install-source tracking is content-blind. The CLI may send one `source + version` beacon per install source/version; it must never send share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or tokens.
+- Install-source tracking is content-blind. The CLI may send one `source + version` beacon per install source/version; it must never send share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or credentials.

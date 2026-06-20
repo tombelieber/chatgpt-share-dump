@@ -21,6 +21,8 @@ ChatGPT share pages are built for humans to read in a browser. Agents need somet
 
 `chatgpt-share-dump` parses the ChatGPT share payload directly. It does not scroll the browser UI, so it avoids missing long conversations that are virtualized on screen.
 
+Distribution is GitHub-first. The tracked installer is the primary install path; GitHub/npx commands are the fallback for environments that prefer npm tooling without requiring an npm registry package.
+
 ## Output
 
 Each dump writes:
@@ -51,7 +53,28 @@ npx github:tombelieber/chatgpt-share-dump \
 curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
 ```
 
-This installs the CLI from `github:tombelieber/chatgpt-share-dump` and marks the source as `install_sh` for install-source tracking.
+This installs the CLI from `github:tombelieber/chatgpt-share-dump`, installs the bundled agent skill to both user skill homes, and marks the source as `install_sh` for install-source tracking.
+
+Default skill destinations:
+
+- Codex: `~/.codex/skills/chatgpt-share-dump`
+- Claude: `~/.claude/skills/chatgpt-share-dump`
+
+To install only one side:
+
+```bash
+CHATGPT_SHARE_DUMP_TARGET=codex curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
+CHATGPT_SHARE_DUMP_TARGET=claude curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
+```
+
+### GitHub install
+
+```bash
+npm install -g github:tombelieber/chatgpt-share-dump
+chatgpt-share-dump install
+```
+
+`chatgpt-share-dump install` defaults to `--target both`. Use `--target codex` or `--target claude` when you only want one user skill folder updated. This uses npm tooling to install from GitHub; it does not require an npm registry publish.
 
 ### Source tracking
 
@@ -64,7 +87,7 @@ Like `claude-view`, this project tracks install/source channels without collecti
 | `npx` | One CLI beacon when run outside plugin/install.sh paths |
 | `local` | One CLI beacon when run from a local checkout |
 
-The beacon sends only `source` and package `version` to `https://chatgpt-share-dump.tomtang3.ai/ping`. It does not send ChatGPT share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or tokens. Set `CHATGPT_SHARE_DUMP_DISABLE_INSTALL_PING=1` or `DO_NOT_TRACK=1` to disable the beacon.
+The beacon sends only `source` and package `version` to `https://chatgpt-share-dump.tomtang3.ai/ping`. It does not send ChatGPT share URLs, transcript text, raw HTML, output paths, asset filenames, local usernames, or credentials. Set `CHATGPT_SHARE_DUMP_DISABLE_INSTALL_PING=1` or `DO_NOT_TRACK=1` to disable the beacon.
 
 If the shared conversation includes uploaded or generated media, provide the complete local assets folder:
 
@@ -80,11 +103,27 @@ Media validation is strict. If the share contains media and the local assets fol
 
 ## Agent Skill
 
-This package includes a Claude/Codex-style skill for agents. Install through [tomstack](https://github.com/tombelieber/tomstack) once it is indexed:
+This package includes a reusable Codex/Claude-style skill for agents.
+
+Codex setup:
+
+```bash
+curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
+# or, after npm/GitHub install:
+chatgpt-share-dump install --target codex
+```
+
+Claude setup:
 
 ```bash
 claude plugin marketplace add tombelieber/tomstack
 claude plugin install chatgpt-share-dump@tomstack
+```
+
+The CLI installer also supports direct Claude user-skill install:
+
+```bash
+chatgpt-share-dump install --target claude
 ```
 
 Use it when a user gives an agent a ChatGPT share link and asks the agent to continue, analyze, test, migrate, summarize, implement from, or preserve that conversation.

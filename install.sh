@@ -6,10 +6,12 @@ set -eu
 #
 # Environment variables:
 #   CHATGPT_SHARE_DUMP_REF - Git ref/tag/branch to install (default: main)
+#   CHATGPT_SHARE_DUMP_TARGET - codex, claude, or both (default: both)
 #   CHATGPT_SHARE_DUMP_INSTALL_ROOT - Marker/config location (default: ~/.chatgpt-share-dump)
 
 REPO="tombelieber/chatgpt-share-dump"
 REF="${CHATGPT_SHARE_DUMP_REF:-main}"
+TARGET="${CHATGPT_SHARE_DUMP_TARGET:-both}"
 INSTALL_ROOT="${CHATGPT_SHARE_DUMP_INSTALL_ROOT:-$HOME/.chatgpt-share-dump}"
 
 if [ -t 1 ]; then
@@ -31,6 +33,7 @@ command -v npm >/dev/null 2>&1 || error "npm is required. Install Node.js 18+ fi
 
 info "Installing chatgpt-share-dump..."
 dim "  Source: github:${REPO}#${REF}"
+dim "  Skill target: ${TARGET}"
 
 npm install -g "github:${REPO}#${REF}"
 
@@ -39,6 +42,7 @@ printf "install_sh\n" > "${INSTALL_ROOT}/install-source"
 
 if command -v chatgpt-share-dump >/dev/null 2>&1; then
   version="$(chatgpt-share-dump --version 2>/dev/null || true)"
+  chatgpt-share-dump install --target "$TARGET" --source install_sh
   success "chatgpt-share-dump ${version:-installed} installed successfully."
   dim "  Install source marker: ${INSTALL_ROOT}/install-source"
 else

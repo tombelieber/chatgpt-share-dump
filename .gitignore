@@ -2,3 +2,8 @@ node_modules/
 *.tgz
 chatgpt-share-dump-*/
 .DS_Store
+AGENTS.md
+.codex/
+.claude/
+docs/plans/
+docs/internal/
