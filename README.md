@@ -15,6 +15,13 @@ npx github:tombelieber/chatgpt-share-dump --url "https://chatgpt.com/share/..." 
 
 </div>
 
+> [!IMPORTANT]
+> **The maintained `chatgpt-share-dump` skill now lives in
+> [Tomstack](https://github.com/tombelieber/tomstack/tree/main/skills/productivity/chatgpt-share-dump).**
+> Install and update the reusable skill from Tomstack. This repository remains
+> the supported home of the CLI, archive implementation, tracked installer,
+> and runtime releases.
+
 ---
 
 ChatGPT share pages are built for humans to read in a browser. Agents need something else: a complete, replayable archive with structured turns, current-state handoff context, and explicit media validation.
@@ -103,27 +110,27 @@ Media validation is strict. If the share contains media and the local assets fol
 
 ## Agent Skill
 
-This package includes a reusable Codex/Claude-style skill for agents.
+This package retains a compatibility snapshot for its CLI installer. The
+maintained cross-agent skill is distributed from Tomstack.
 
-Codex setup:
+Codex, Claude Code, and other Agent Skills-compatible harnesses:
 
 ```bash
-curl -fsSL https://chatgpt-share-dump.tomtang3.ai/install.sh | sh
-# or, after npm/GitHub install:
-chatgpt-share-dump install --target codex
+npx skills@latest add tombelieber/tomstack --skill=chatgpt-share-dump
 ```
 
-Claude setup:
+Claude managed bundle:
 
 ```bash
 claude plugin marketplace add tombelieber/tomstack
-claude plugin install chatgpt-share-dump@tomstack
+claude plugin install tomstack-skills@tomstack
 ```
 
-The CLI installer also supports direct Claude user-skill install:
+Use the standalone `chatgpt-share-dump@tomstack` plugin only when you want the
+bundled CLI. The CLI installer still supports direct compatibility copies:
 
 ```bash
-chatgpt-share-dump install --target claude
+chatgpt-share-dump install --target both
 ```
 
 Use it when a user gives an agent a ChatGPT share link and asks the agent to continue, analyze, test, migrate, summarize, implement from, or preserve that conversation.
