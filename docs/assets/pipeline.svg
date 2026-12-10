@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" fill="none">
+  <title>chatgpt-share-dump Archive Pipeline</title>
+  <rect width="960" height="250" rx="16" fill="#0F172A"/>
+  <rect x="1" y="1" width="958" height="248" rx="15" stroke="#1E293B" stroke-width="2"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="0.4">DIRECT PAYLOAD PARSER · ZERO VIRTUAL-SCROLL DATA LOSS</text>
+
+  <rect x="32" y="60" width="236" height="158" rx="12" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+  <text x="50" y="88" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">01 · INPUT</text>
+  <text x="50" y="116" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">ChatGPT Share URL</text>
+  <text x="50" y="140" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">chatgpt.com/share/...</text>
+  <text x="50" y="166" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">• Or local --raw HTML</text>
+  <text x="50" y="188" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">• Optional --assets-dir</text>
+
+  <path d="M268 139H310" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M303 132L312 139L303 146" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="318" y="60" width="256" height="158" rx="12" fill="#102521" stroke="#10B981" stroke-width="1.5"/>
+  <text x="336" y="88" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">02 · STRICT PARSER</text>
+  <text x="336" y="116" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Payload Extraction</text>
+  <text x="336" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Parses share payload directly</text>
+  <text x="336" y="162" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• No brittle DOM scrolling</text>
+  <text x="336" y="184" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Byte-exact media validation</text>
+  <text x="336" y="206" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Prefix diff vs previous turns</text>
+
+  <path d="M574 139H616" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M609 132L618 139L609 146" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="624" y="60" width="304" height="158" rx="12" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+  <text x="642" y="88" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">03 · REPLAYABLE ARCHIVE</text>
+  <text x="642" y="116" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">visible-turns.json</text>
+  <text x="642" y="136" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">full-transcript.md</text>
+  <text x="642" y="156" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">CURRENT_SNAPSHOT.md</text>
+  <text x="642" y="176" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">CHAT_CONTEXT_FOR_CODEX_FULL.md</text>
+  <text x="642" y="196" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">assets_manifest.{json,csv} · MEDIA_STATUS.md</text>
+</svg>
